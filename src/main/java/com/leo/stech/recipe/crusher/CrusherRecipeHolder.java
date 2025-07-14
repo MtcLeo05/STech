@@ -1,6 +1,8 @@
 package com.leo.stech.recipe.crusher;
 
 import com.leo.stech.STConstants;
+import com.leo.stech.util.ItemUtil;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -15,8 +17,8 @@ public class CrusherRecipeHolder {
     public static final List<CrusherRecipe> RECIPES = new ArrayList<>();
 
     static {
-        RECIPES.add(
-            new CrusherRecipe(STConstants.modLoc("test_recipe"), new ItemStack(Items.OAK_LOG), new ItemStack(Items.OAK_PLANKS, 4), 0)
-        );
+        RECIPES.add(new CrusherRecipe(STConstants.modLoc("crushed_iron"), new ItemStack(Items.RAW_IRON), ItemUtil.makeUsableItem(Component.translatable("stech.item.crushed_iron"), 500000, 2), 1));
+        RECIPES.add(new CrusherRecipe(STConstants.modLoc("crushed_gold"), new ItemStack(Items.RAW_GOLD), ItemUtil.makeUsableItem(Component.translatable("stech.item.crushed_gold"), 500001, 2), 1));
+        RECIPES.add(new CrusherRecipe(STConstants.modLoc("crushed_copper"), new ItemStack(Items.RAW_IRON), ItemUtil.makeUsableItem(Component.translatable("stech.item.crushed_copper"), 500002, 2), 1));
     }
 }

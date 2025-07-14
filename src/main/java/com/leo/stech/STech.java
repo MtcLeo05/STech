@@ -35,7 +35,7 @@ public class STech {
             new MinecraftServer.ServerResourcePackInfo(
                 UUID.fromString("9ffbe058-e6b8-4e41-8114-cd44a10741b4"),
                 "https://github.com/MtcLeo05/STech-Resources/raw/refs/heads/main/STech-Resources.zip",
-                "65b2faba46ea22147d980921ac9821a541dc15bc",
+                "ca3da8adbff472285bdd9c8ba006ce2336e9a842",
                 true,
                 null
             )));

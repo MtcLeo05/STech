@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomModelData;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -46,7 +47,7 @@ public class BlockHandler {
 
         if (BlockHandler.checkNearbyBlocks(player, pos.relative(face), level, 0.5f)) return;
 
-        spawnBlockGFX(stack, block, pos, face, level);
+        spawnBlockGFX((ServerPlayer) player, stack, block, pos, face, level);
         spawnBlockInteraction((ServerPlayer) player, block, pos, face, level);
 
         if (!player.isCreative()) stack.shrink(1);
@@ -54,7 +55,7 @@ public class BlockHandler {
         event.setCanceled(true);
     }
 
-    private static void spawnBlockGFX(ItemStack item, BlockDefinition block, BlockPos pos, Direction face, ServerLevel level) {
+    private static void spawnBlockGFX(ServerPlayer player, ItemStack item, BlockDefinition block, BlockPos pos, Direction face, ServerLevel level) {
         CompoundTag displayTag = new CompoundTag();
         displayTag.putString("id", "minecraft:item_display");
 
@@ -64,6 +65,24 @@ public class BlockHandler {
         }));
 
         display.getSlot(0).set(item);
+
+        Rotation rot = switch (player.getNearestViewDirection()) {
+            case DOWN, UP, NORTH -> Rotation.NONE;
+            case SOUTH -> Rotation.CLOCKWISE_180;
+            case WEST -> Rotation.COUNTERCLOCKWISE_90;
+            case EAST -> Rotation.CLOCKWISE_90;
+        };
+
+        display.rotate(rot);
+
+        float rotF = switch (player.getNearestViewDirection()) {
+            case DOWN, UP, NORTH -> 0;
+            case SOUTH -> 180;
+            case WEST -> -90;
+            case EAST -> 90;
+        };
+
+        display.absRotateTo(rotF, 0);
 
         display.setData(STAttachmentTypes.CUSTOM_BLOCK_ID, block.id());
         display.setCustomNameVisible(false);

@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Optional;
 
 public class BlockRegistry {
-
     private static final int MODEL_OFFSET = 698054;
 
     private static final BiMap<Integer, BlockDefinition> BLOCKS = HashBiMap.create();

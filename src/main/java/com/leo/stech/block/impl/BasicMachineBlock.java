@@ -7,6 +7,7 @@ import com.leo.stech.init.BlockRegistry;
 import com.leo.stech.init.STAttachmentTypes;
 import com.leo.stech.misc.IOMode;
 import com.leo.stech.util.InventoryUtil;
+import com.leo.stech.util.ItemUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -54,11 +55,7 @@ public class BasicMachineBlock extends BlockDefinition {
     public void onBreak(Interaction entity, ServerPlayer player, ServerLevel level, Direction dir) {
         if (!player.isCreative()) {
             Vec3 pos = entity.position();
-
-            ItemStack item = new ItemStack(Items.POISONOUS_POTATO);
-            item.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(BlockRegistry.fromBlock(this.id())));
-            item.set(DataComponents.CUSTOM_NAME, this.name());
-            item.remove(DataComponents.FOOD);
+            ItemStack item = ItemUtil.makeUsableItem(this.name(), BlockRegistry.fromBlock(this.id()), 1);
 
             ItemEntity iE = new ItemEntity(player.serverLevel(), pos.x, pos.y, pos.z, item);
             player.serverLevel().addFreshEntity(iE);
