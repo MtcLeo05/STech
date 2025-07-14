@@ -1,0 +1,10 @@
+{
+    "type": "stech:crusher",
+    "result": {
+        "id": "minecraft:oak_planks",
+        "count": 6
+    },
+    "input": {
+        "id": "minecraft:oak_log"
+    }
+}
